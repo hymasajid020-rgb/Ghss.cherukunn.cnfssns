@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <title>GHSS Cherukunn Confessions</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="GHSS Cherukunn Confessions home">
+      <span class="brand-mark">G</span>
+      <span>GHSS CHERUKUNN<br><small>CONFESSIONS</small></span>
+    </a>
+    <button class="text-button" id="admin-open" type="button">ADMIN</button>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <p class="eyebrow">YOUR SCHOOL. YOUR STORIES.</p>
+      <h1>Say it<br><span>anonymously.</span></h1>
+      <p class="subcopy">A space to share thoughts, moments and stories from GHSS Cherukunn.</p>
+    </section>
+
+    <section class="compose panel" aria-labelledby="compose-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">DROP YOUR MESSAGE</p>
+          <h2 id="compose-title">Submit a confession</h2>
+        </div>
+        <span class="counter" id="counter">0 / 500</span>
+      </div>
+      <form id="confession-form">
+        <label class="sr-only" for="confession">Your confession</label>
+        <textarea id="confession" maxlength="500" required
+          placeholder="Write what's on your mind..." rows="5"></textarea>
+        <div class="form-bottom">
+          <p class="privacy-note">Your post is anonymous to other visitors. Admins review submissions before they appear.</p>
+          <button class="button button-light" id="submit-button" type="submit">SEND CONFESSION <span>↗</span></button>
+        </div>
+      </form>
+      <p class="status" id="submit-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="feed-section">
+      <div class="feed-heading">
+        <div>
+          <p class="eyebrow">FROM THE STUDENTS</p>
+          <h2>Confession wall<span class="dot">.</span></h2>
+        </div>
+        <span class="live-label"><i></i> LATEST POSTS</span>
+      </div>
+      <div id="feed" class="feed">
+        <div class="empty-state">Loading confessions<span class="loading-dots">...</span></div>
+      </div>
+    </section>
+
+    <section class="admin-panel panel hidden" id="admin-panel">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">PRIVATE AREA</p>
+          <h2>Admin dashboard</h2>
+        </div>
+        <button class="text-button" id="admin-close" type="button">CLOSE ×</button>
+      </div>
+
+      <form id="login-form" class="login-form">
+        <p class="privacy-note">Sign in with the admin account you create in Supabase.</p>
+        <label for="admin-email">Admin email</label>
+        <input id="admin-email" type="email" autocomplete="username" required>
+        <label for="admin-password">Password</label>
+        <input id="admin-password" type="password" autocomplete="current-password" required>
+        <button class="button button-light" type="submit">SIGN IN</button>
+        <p class="status" id="login-status" role="status"></p>
+      </form>
+
+      <div id="moderation" class="hidden">
+        <div class="moderation-head">
+          <p class="privacy-note">Only approved confessions appear on the public wall.</p>
+          <button class="text-button" id="logout-button" type="button">SIGN OUT</button>
+        </div>
+        <div id="admin-feed" class="admin-feed"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>GHSS CHERUKUNN CONFESSIONS</span>
+    <span>SHARE KINDNESS. RESPECT PRIVACY.</span>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+</body>
+</html>
